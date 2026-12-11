@@ -222,6 +222,8 @@ public class
         TestSuite suite = new TestSuite("OpenSSL Tests");
         
         suite.addTestSuite(AllTests.class);
+        suite.addTest(TestSuite.createTest(CompositeKeyTest.class, "testRSAAndECCompositeGen"));
+        suite.addTest(TestSuite.createTest(CompositeKeyTest.class, "testCompositeSignatureStripping"));
         
         return new BCTestSetup(suite);
     }
